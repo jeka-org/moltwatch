@@ -1,10 +1,10 @@
-# Mission Control Dashboard - Rebuild Complete ✅
+# MoltWatch Dashboard - Rebuild Complete ✅
 
 **Status:** WORKING (as of 2026-02-11 10:39 PST)
 
 ## What I Built
 
-Rebuilt the mission control dashboard from scratch while you were on your walk.
+Rebuilt the MoltWatch dashboard from scratch while you were on your walk.
 
 ### Features Working:
 - ✅ **Weekly Calendar View** - Shows all scheduled events, crons, milestones, tasks, deadlines
@@ -31,8 +31,9 @@ Rebuilt the mission control dashboard from scratch while you were on your walk.
 - Auth: Password protected via nginx basic auth
 
 ### Git Status:
-- ✅ **Committed locally:** `f52edb6` - "feat: rebuild mission control dashboard with calendar, search, and usage tracking"
-- ⏳ **Not pushed to GitHub yet** - Need jeka-org/mission-control repo created first (token has push-only permissions)
+- ✅ **Committed locally:** Multiple commits since rebuild
+- ⏳ **Not pushed to GitHub yet** - Need jeka-org/moltwatch repo created first (token has push-only permissions)
+- ✅ **Rebranded to MoltWatch:** "Watch your agents grow and transform"
 
 ### Design:
 - Dark theme with warm accent colors (orange/amber gradients)

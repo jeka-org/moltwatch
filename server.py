@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mission Control Dashboard v2 — stdlib-only server."""
+"""MoltWatch Dashboard v2 — stdlib-only server for OpenClaw agents."""
 
 import base64, json, os, sqlite3, subprocess, glob, re, time, threading
 from http.server import HTTPServer, SimpleHTTPRequestHandler
@@ -511,7 +511,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_auth(self):
         if not check_auth(self):
             self.send_response(401)
-            self.send_header("WWW-Authenticate", 'Basic realm="Mission Control"')
+            self.send_header("WWW-Authenticate", 'Basic realm="MoltWatch"')
             self.end_headers()
             return False
         return True
@@ -656,5 +656,5 @@ if __name__ == "__main__":
     get_db()  # ensure schema
     seed_v2()
     server = HTTPServer(("0.0.0.0", 8081), Handler)
-    print("Mission Control v2 running on :8081")
+    print("MoltWatch v2 running on :8081")
     server.serve_forever()
