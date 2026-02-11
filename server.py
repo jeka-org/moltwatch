@@ -501,6 +501,63 @@ def get_usage_data():
         "daily": daily
     }
 
+def get_agent_status():
+    """Get status of Hunch and Volt agents."""
+    agents = []
+    
+    # Hunch (Polymarket trading)
+    hunch_data = {"name": "Hunch", "icon": "🎲", "type": "prediction_markets", "status": "unknown"}
+    try:
+        portfolio_path = "/root/polymarket-intel/data/paper_portfolio.json"
+        if os.path.exists(portfolio_path):
+            with open(portfolio_path) as f:
+                portfolio = json.load(f)
+            hunch_data["cash"] = round(portfolio.get("cash", 0), 2)
+            hunch_data["positions"] = len(portfolio.get("positions", []))
+            hunch_data["status"] = "active" if hunch_data["positions"] > 0 else "idle"
+        
+        # Last activity from session snapshots
+        try:
+            conn = sqlite3.connect(USAGE_DB_PATH)
+            row = conn.execute(
+                "SELECT MAX(timestamp) as last FROM session_snapshots WHERE session_key LIKE '%hunch%'"
+            ).fetchone()
+            conn.close()
+            if row and row[0]:
+                hunch_data["last_active"] = row[0]
+        except:
+            pass
+    except:
+        pass
+    
+    agents.append(hunch_data)
+    
+    # Volt (Crypto trading)
+    volt_data = {"name": "Volt", "icon": "⚡", "type": "crypto_trading", "status": "unknown"}
+    try:
+        portfolio_path = "/root/volt-intel/data/paper_portfolio.json"
+        if os.path.exists(portfolio_path):
+            with open(portfolio_path) as f:
+                portfolio = json.load(f)
+            volt_data["cash"] = round(portfolio.get("cash", 0), 2)
+            volt_data["holdings"] = len(portfolio.get("holdings", []))
+            volt_data["status"] = "active" if volt_data["holdings"] > 0 else "idle"
+        
+        # Last analysis time
+        analysis_files = glob.glob("/root/.openclaw/agents/volt/data/analysis_*.json")
+        if analysis_files:
+            latest = max(analysis_files, key=os.path.getmtime)
+            volt_data["last_analysis"] = os.path.getmtime(latest)
+            with open(latest) as f:
+                analysis = json.load(f)
+                volt_data["timestamp"] = analysis.get("timestamp", "")
+    except:
+        pass
+    
+    agents.append(volt_data)
+    
+    return agents
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=WWW_DIR, **kw)
@@ -613,6 +670,8 @@ class Handler(SimpleHTTPRequestHandler):
             activities = search_activities(query)
             tv = search_thoughtvault(query)
             self.send_json({"results": files + activities + tv})
+        elif path == "/api/agents":
+            self.send_json(get_agent_status())
         else:
             super().do_GET()
 
