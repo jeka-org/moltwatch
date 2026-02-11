@@ -37,11 +37,12 @@ Monitor your agents, track usage, manage tasks, and search your entire workspace
 - Session count tracking
 - 7-day historical charts
 
-### 🤖 **Agent Activity** *(coming soon)*
-- Monitor sub-agents (Hunch, Volt, custom agents)
+### 🤖 **Agent Activity**
+- Monitor sub-agents (Hunch, Volt)
+- Real-time status (active/idle)
+- Portfolio metrics (cash, positions/holdings)
 - Last active timestamps
-- Key metrics per agent
-- Recent activity logs
+- Visual status indicators
 
 ## Screenshots
 
@@ -163,6 +164,7 @@ MODEL_COSTS = {
 - `GET /api/tasks?show=open` - Open tasks
 - `GET /api/usage` - Today's usage stats
 - `GET /api/search?q=query` - Global search
+- `GET /api/agents` - Agent status (Hunch, Volt)
 - `POST /api/task` - Mark tasks done/skip/reopen
 - `GET /api/activities` - Activity log
 - `GET /api/crons` - Full cron list
